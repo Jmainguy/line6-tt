@@ -1,0 +1,4 @@
+interface:
+  display_name: "Evidence-Driven Firmware RE"
+  short_description: "Reverse engineer embedded firmware with evidence gates"
+  default_prompt: "Use $evidence-driven-firmware-re to investigate this embedded firmware safely and preserve reproducible evidence."

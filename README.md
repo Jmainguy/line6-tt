@@ -178,6 +178,9 @@ S/PDIF behavior remain usable within the stock topology.
 The README is the product entry point. Detailed reverse-engineering records
 are kept separately:
 
+- [Evidence-driven firmware reverse-engineering skill](skills/evidence-driven-firmware-re/SKILL.md):
+  reusable investigation, hardware-testing, recovery, and publication rules
+  developed through this project.
 - [Project completion](docs/PROJECT-COMPLETION.md): delivered scope, measured
   results, and final boundaries.
 - [Rust control application](docs/RUST-CONTROL-APPLICATION.md): complete GUI,
