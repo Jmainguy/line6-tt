@@ -17,7 +17,7 @@ mobile workflow or a Windows installation.
 - Back up the complete tone bank before replacing a preset.
 - Select clean guitar, mute guitar independently, change Master level, and
   choose the supported Amp/Main guitar route.
-- Route audio through JACK or PipeWire and integrate with Ninevolt.
+- Route audio through JACK or PipeWire and an external effects host.
 - Identify the installed firmware as stock or custom and read its version.
 - Inspect, restore, or flash validated firmware through guarded workflows.
 - Search and download tones from the Line 6 cloud service.
@@ -67,7 +67,7 @@ The application is organized around the work you are likely to do:
 - **Tone Library** shows the onboard bank and your computer library.
 - **Tone Designer** edits and auditions a sound.
 - **Line 6 Cloud** searches and downloads community tones.
-- **Audio Routing** manages supported TT, JACK, PipeWire, and Ninevolt routes.
+- **Audio Routing** manages supported TT, JACK, PipeWire, and effects-host routes.
 - **Firmware** identifies the installed build and provides guarded recovery
   tools.
 - **Device Health** shows connection and diagnostic information.
@@ -104,7 +104,7 @@ line6-tt playback-loopback stop
 Run `line6-tt --help` or `line6-tt <command> --help` for the complete command
 reference and safety requirements.
 
-## Audio and Ninevolt
+## Audio and external effects
 
 Stock USB audio provides one stereo playback stream and one stereo capture
 stream. On PipeWire, select the analog duplex profile:
@@ -114,20 +114,16 @@ pactl set-card-profile alsa_card.usb-Line_6_AMPLIFi_TT_0-02 \
   output:analog-stereo+input:analog-stereo
 ```
 
-To process the guitar with
-[Ninevolt](https://github.com/ninevoltnine/ninevolt), start its clean TT
-profile and then connect the result to the TT output bus:
+To process the guitar with a JACK-compatible effects host, start a client with
+one `:in` port and one `:out` port, then connect it to the TT output bus:
 
 ```sh
-cd /path/to/ninevolt
-cargo run --release --bin ninevolt -- run amplifi-tt-clean
-
-line6-tt route-ninevolt
+line6-tt route-external-processor --client effect-host
 ```
 
-Use `line6-tt route-ninevolt --capture FR` when the guitar appears on the
-right capture channel. `line6-tt audio-info` prints the live port names seen
-on the current machine.
+Use `--capture FR` when the guitar appears on the right capture channel and
+`--client` when your JACK client has another name. `line6-tt audio-info`
+prints the live port names seen on the current machine.
 
 ## Firmware and recovery
 

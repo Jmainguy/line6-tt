@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Correlate Phase 10 Headphone control with Bluetooth audio at OCTA Input 8."""
+"""Correlate Phase 10 Headphone control with Bluetooth audio at reference interface Input 8."""
 import argparse
 import hashlib
 import json
@@ -12,7 +12,7 @@ from pathlib import Path
 
 RATE = 48000
 RECORDER = "phase10_bt_headphone"
-SOURCE = "alsa_input.usb-Roland_OCTA-CAPTURE_ISRLD2D7DA9A-00.HiFi__Line16__source:capture_MONO"
+SOURCE = "alsa_input.usb-Reference_Audio_Interface.HiFi__Line16__source:capture_MONO"
 DESTINATION = f"{RECORDER}:input_MONO"
 BT_TARGET = "bluez_output.00_07_80_9E_84_C9.1"
 

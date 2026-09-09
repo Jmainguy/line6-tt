@@ -15,9 +15,9 @@ RATE = 48000
 FRAMES = RATE * 11
 AGENT_SHA256 = "1969bb44289511fa369ad82f2b4eccf4a9f7ac9073dd8b10fb0e9af504bb4a6e"
 RECORDER = "phase10_amp_main_route"
-AMP_SOURCE = "alsa_input.usb-Roland_OCTA-CAPTURE_ISRLD2D7DA9A-00.HiFi__Line15__source:capture_MONO"
-MAIN_SOURCE = "alsa_input.usb-Roland_OCTA-CAPTURE_ISRLD2D7DA9A-00.HiFi__Line16__source:capture_MONO"
-PLAYBACK = "alsa_output.usb-Roland_OCTA-CAPTURE_ISRLD2D7DA9A-00.HiFi__Line3__sink"
+AMP_SOURCE = "alsa_input.usb-Reference_Audio_Interface.HiFi__Line15__source:capture_MONO"
+MAIN_SOURCE = "alsa_input.usb-Reference_Audio_Interface.HiFi__Line16__source:capture_MONO"
+PLAYBACK = "alsa_output.usb-Reference_Audio_Interface.HiFi__Line3__sink"
 
 
 def run(args):
@@ -146,8 +146,8 @@ def main():
         "schema": "line6-tt-phase10-amp-main-route-v1", "rate": RATE,
         "agent_sha256": AGENT_SHA256, "stimulus_sha256": hashlib.sha256(args.stimulus.read_bytes()).hexdigest(),
         "capture_sha256": hashlib.sha256(args.capture.read_bytes()).hexdigest(),
-        "channels": {"FL": "TT Amp Out -> OCTA Input 7", "FR": "TT Main Left -> OCTA Input 8"},
-        "stimulus_route": "OCTA Output 4 -> TT Guitar In", "events": events, "levels": levels,
+        "channels": {"FL": "TT Amp Out -> reference interface Input 7", "FR": "TT Main Left -> reference interface Input 8"},
+        "stimulus_route": "reference interface Output 4 -> TT Guitar In", "events": events, "levels": levels,
         "player_stdout": player_out.strip(), "recorder_stdout": recorder_out.strip(),
     }
     report["amp_restore_delta_db"] = levels["restored_true"]["amp_out_dbfs"] - levels["physical_true"]["amp_out_dbfs"]

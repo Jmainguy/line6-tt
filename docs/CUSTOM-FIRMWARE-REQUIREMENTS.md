@@ -18,7 +18,7 @@ The first hardware milestone must provide all of the following:
    physical output buses. Stereo connectors are treated as left/right pairs;
    independently controllable buses must not be claimed until measured.
 4. Provide low-latency direct/software monitoring controls suitable for JACK or
-   PipeWire and the `ninevoltnine` Rust pedal host.
+   PipeWire and a JACK-compatible external effects host.
 5. Retain a verified route back to stock firmware and recovery mode.
 
 The clean-path claim requires objective measurements: level sweep, frequency

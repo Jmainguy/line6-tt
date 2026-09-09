@@ -5,7 +5,7 @@ user-confirmed but electrical pair acceptance, RCA L/R and optical remain.
 
 These thresholds were frozen before measuring the remaining outputs. They
 apply to the deterministic `68240f07...23ff` stimulus, 64-frame PipeWire
-request, synchronized No-Amp/all-disabled interval, OCTA Input 8 at minimum
+request, synchronized No-Amp/all-disabled interval, reference interface Input 8 at minimum
 gain, and the four-channel common timeline documented in
 `PHASE9-SYNCHRONIZED-CAPTURE.md`.
 
@@ -74,16 +74,16 @@ inferred pass or unsupported feature.
   a Roland coaxial input. An analog optical-audio DAC is not equivalent because
   it prevents direct digital format/rate/channel validation.
 
-Keep OCTA Output 4 -> TT Guitar Input unchanged throughout analog-output runs.
-Only the measurement cable feeding OCTA Input 8 moves between TT outputs. Set
-OCTA Input 8 gain to minimum and phantom power off for every run.
+Keep reference interface Output 4 -> TT Guitar Input unchanged throughout analog-output runs.
+Only the measurement cable feeding reference interface Input 8 moves between TT outputs. Set
+reference interface Input 8 gain to minimum and phantom power off for every run.
 
 ## Headphone TRS-only attempt
 
 The available cable is stereo TRS-to-TRS, not the required stereo-to-dual-mono
-breakout.  The first two captures were correctly rejected: OCTA Input 8 was
+breakout.  The first two captures were correctly rejected: reference interface Input 8 was
 still at 50.0 dB sensitivity and recorded continuous hum/noise around
--19.3 dBFS RMS.  The native `octa` CLI then set only Input 8 sensitivity to
+-19.3 dBFS RMS.  The native `reference-interface` CLI then set only Input 8 sensitivity to
 0.0 dB and disabled its compressor with full hardware readback; phantom,
 Hi-Z, phase and low-cut were already off.  Idle improved to -65.94 dBFS RMS
 and -52.02 dBFS peak.

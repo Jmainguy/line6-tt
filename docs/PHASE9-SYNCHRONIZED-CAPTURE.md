@@ -34,7 +34,7 @@ sweep and four-second 997-Hz tone), leaving roughly one second of margin inside
 the directly measured ten-second clean hold. Stimuli longer than nine seconds
 are rejected before capture or device control begins.
 
-The first analog run used PipeWire volume `0.1`. Roland specifies OCTA outputs
+The first analog run used PipeWire volume `0.1`. Roland specifies reference interface outputs
 at 0 dBu nominal with 16 dB of
 headroom. The stimulus itself peaks at -20 dBFS, so the enforced additional
 -20 dB gain bounds the 997-Hz tone near -24 dBu / 49 mV RMS even if the output
@@ -43,7 +43,7 @@ guitar-level starting point. That live TT capture peaked at only -31.82 dBFS,
 leaving more than 27 dB below the earlier successful guitar-performance peak.
 The reviewed second-stage `0.5` run then peaked at -18.36 dBFS and measured
 -44.94 dB THD+N. That observation authorizes the final `1.0` step: at most
-about -4 dBu / 489 mV RMS for the tone at the OCTA's documented ceiling, with
+about -4 dBu / 489 mV RMS for the tone at the reference interface's documented ceiling, with
 an expected TT peak near -12.3 dBFS. Values above `1.0` remain rejected.
 
 `tools/phase9_audio_measure.py` no longer assumes that PipeWire capture frame
@@ -63,41 +63,41 @@ claim about TT hardware.
 
 ## Physical measurement matrix
 
-The available OCTA-CAPTURE provides an independent stimulus DAC and reference
-ADC. The safe measurement topology is OCTA line output -> passive attenuation
+The available reference audio interface provides an independent stimulus DAC and reference
+ADC. The safe measurement topology is reference interface line output -> passive attenuation
 -> TT Guitar In, with every TT analog/digital output disconnected during input
 measurements. This avoids an acoustic/electrical feedback loop through the TT.
-Start at minimum OCTA output and increase only to the documented target level;
+Start at minimum reference interface output and increase only to the documented target level;
 do not connect a speaker/headphone output directly to Hi-Z for calibration.
 
 Required captures, all with exact cable/level descriptions in the report:
 
 1. Hi-Z input shorted at the TT: silence-window noise floor.
-2. OCTA output looped back to an OCTA line input through the same pad: reference
+2. reference interface output looped back to an reference interface line input through the same pad: reference
    converter/pad response and latency.
-3. The unchanged OCTA output/pad connected to TT Guitar In during the verified
+3. The unchanged reference interface output/pad connected to TT Guitar In during the verified
    clean interval: TT response, THD+N, headroom, latency and capture-channel
    mapping relative to step 2.
 4. The same TT path with the original processed state: processed-versus-clean
    differential evidence.
 5. Level-stepped 997-Hz captures below clipping to establish maximum clean
    input and defined gain, rather than inferring headroom from one level.
-6. Ninevolt unity profile routed TT capture -> Ninevolt -> TT playback, with
+6. external effects host unity profile routed TT capture -> external effects host -> TT playback, with
    JACK graph, buffer size, xrun count and round-trip latency recorded.
-7. Each claimed physical TT output connected one at a time to an OCTA input:
+7. Each claimed physical TT output connected one at a time to an reference interface input:
    Main L/R as a stereo pair, Amp Out, S/PDIF L/R as a pair, optical and
    headphones. Each run must identify whether USB playback, clean guitar, or
    both are present and measure channel leakage. Digital connections require a
-   compatible OCTA digital input/clock configuration; absence of such hardware
+   compatible reference interface digital input/clock configuration; absence of such hardware
    must be recorded rather than inferred.
 
 No single guitar performance can establish frequency response or THD+N. It is
-useful for audible regression and Ninevolt workflow acceptance after the
+useful for audible regression and external effects host workflow acceptance after the
 calibrated captures, but is not substituted for them.
 
 ## Calibrated input result
 
-The user connected OCTA Output 4 to Input 8 for the reference, then moved the
+The user connected reference interface Output 4 to Input 8 for the reference, then moved the
 unchanged cable end to TT Guitar In. The final runner deliberately performs no
 EP0 status polls while the stimulus is active; an earlier polled run measured
 -23.9 dB THD+N, while the zero-EP0 run measured -52.8 dB, proving that control
@@ -106,7 +106,7 @@ traffic is not measurement-neutral on this USB device.
 At unity playback, the synchronized clean capture measured -12.48 dBFS peak,
 -15.60 dBFS tone RMS, a received-tone offset of +8.82 ppm, and -52.78 dB
 THD+N. The chirp-aware STFT estimator measures 0.231 dB peak-to-peak from
-30 Hz--18 kHz; point-by-point subtraction of the OCTA/cable loopback reduces
+30 Hz--18 kHz; point-by-point subtraction of the reference interface/cable loopback reduces
 that to 0.124 dB on both channels. The identical restored-stock capture peaked
 near -2.6 dBFS and differs from clean magnitude by about 50.5 dB peak-to-peak.
 This establishes a materially uncolored guitar-to-USB path and a strong
@@ -122,15 +122,15 @@ claim the undocumented absolute TT input-clipping voltage.
 
 ## Common-timeline Main Left result
 
-`run_phase9_roundtrip.py` records four channels in one PipeWire stream: OCTA
+`run_phase9_roundtrip.py` records four channels in one PipeWire stream: reference interface
 Output 4's digital monitor, TT USB capture L/R, and the selected physical output
-through OCTA Input 8. Main Left passed at both 128- and 64-frame requested
+through reference interface Input 8. Main Left passed at both 128- and 64-frame requested
 latency. The 64-frame run measured 22.81 ms guitar-to-USB, 29.44 ms
 guitar-to-Main-Left and a 6.63 ms output leg; the corresponding 128-frame
 figures were 24.77, 32.98 and 8.21 ms. The physical output differs from the
 simultaneous USB response by 0.406 dB peak-to-peak at 64 frames.
 
-Combining asynchronous OCTA and TT sources causes PipeWire clock correction
+Combining asynchronous reference interface and TT sources causes PipeWire clock correction
 and broadens a steady tone, so THD+N from the four-channel graph is explicitly
 not accepted. The common timeline remains authoritative for latency and
 low-latency stability, while the separate synchronized capture is
@@ -181,7 +181,7 @@ Calibrated stimulus candidate:
 - the exact playback command was exercised unlinked and intentionally stopped
   because an unlinked PipeWire stream has no clock. No physical output received
   that validation signal. Completion must be tested with an explicitly selected
-  OCTA sink after the safe cabling topology is confirmed.
+  reference interface sink after the safe cabling topology is confirmed.
 
 Live order after one normal reboot:
 

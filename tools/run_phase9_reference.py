@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Capture a bounded OCTA analog loopback reference for Phase 9."""
+"""Capture a bounded reference interface analog loopback reference for Phase 9."""
 import argparse
 import hashlib
 import json
@@ -13,8 +13,8 @@ from run_phase9_capture import valid_playback_volume, valid_pw_play_exit, valid_
 RATE = 48000
 CHANNELS = 2
 FRAMES = RATE * 12
-DEFAULT_OUTPUT = "alsa_output.usb-Roland_OCTA-CAPTURE_ISRLD2D7DA9A-00.HiFi__Line2__sink"
-DEFAULT_INPUT = "alsa_input.usb-Roland_OCTA-CAPTURE_ISRLD2D7DA9A-00.HiFi__Line16__source"
+DEFAULT_OUTPUT = "alsa_output.usb-Reference_Audio_Interface.HiFi__Line2__sink"
+DEFAULT_INPUT = "alsa_input.usb-Reference_Audio_Interface.HiFi__Line16__source"
 
 
 def wav_geometry(path):
@@ -77,7 +77,7 @@ def main():
     if not valid_pw_record_exit(capture.returncode, capture_error, args.capture):
         raise RuntimeError(f"pw-record failed ({capture.returncode}): {capture_error.strip()}")
     result = {
-        "schema": "line6-tt-phase9-octa-reference-v1",
+        "schema": "line6-tt-phase9-reference-interface-reference-v1",
         "topology": args.topology,
         "stimulus": str(args.stimulus),
         "stimulus_sha256": hashlib.sha256(args.stimulus.read_bytes()).hexdigest(),

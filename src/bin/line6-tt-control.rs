@@ -1158,7 +1158,7 @@ impl ControlPanel {
             "Audio routing",
             "Choose what you hear and where it goes.",
         );
-        ui.label("The supported hardware profile is stereo 24-bit/48 kHz capture and playback. Clean Hi-Z, JACK/PipeWire monitoring, Ninevolt, and host playback loopback are proven.");
+        ui.label("The supported hardware profile is stereo 24-bit/48 kHz capture and playback. Clean Hi-Z, JACK/PipeWire monitoring, external effects hosting, and playback loopback are proven.");
         self.button(ui, "Show USB/JACK ports", vec!["audio-info".into()]);
         ui.horizontal(|ui| {
             self.button(

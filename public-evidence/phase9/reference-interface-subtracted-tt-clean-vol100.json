@@ -1,8 +1,8 @@
 {
   "schema": "line6-tt-phase9-reference-subtracted-v1",
-  "reference_report": "evidence/acquisitions/phase9-20260907/octa-output4-to-input8-reference-measurement-v2.json",
+  "reference_report": "evidence/acquisitions/phase9-20260907/reference-interface-output4-to-input8-reference-measurement-v2.json",
   "reference_report_sha256": "b83c12093a0e8a439ee6b7eefcb7f712a1e1663f871c192874e32f1e6cb8a9e3",
-  "dut_report": "evidence/acquisitions/phase9-20260907/octa-output4-to-tt-guitar-clean-vol100-measurement.json",
+  "dut_report": "evidence/acquisitions/phase9-20260907/reference-interface-output4-to-tt-guitar-clean-vol100-measurement.json",
   "dut_report_sha256": "45645629aa850bebe89a0e91464e38a64bd34d054cdb0f5b35b8abd7c592597a",
   "stimulus_sha256": "68240f077c9b61e3eea41b82d360115929a74e4077cf8ee66c86e4e293be23ff",
   "channels": [

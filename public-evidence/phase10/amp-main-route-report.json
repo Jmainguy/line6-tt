@@ -3,8 +3,8 @@
   "amp_restore_delta_db": 0.5523343201092104,
   "capture_sha256": "de9f923e1ea902aa7b02efd19fcbdfaca201a1e84b63d0a2b86fa9495f93fa65",
   "channels": {
-    "FL": "TT Amp Out -> OCTA Input 7",
-    "FR": "TT Main Left -> OCTA Input 8"
+    "FL": "TT Amp Out -> reference interface Input 7",
+    "FR": "TT Main Left -> reference interface Input 8"
   },
   "events": [
     {
@@ -45,6 +45,6 @@
   "rate": 48000,
   "recorder_stdout": "",
   "schema": "line6-tt-phase10-amp-main-route-v1",
-  "stimulus_route": "OCTA Output 4 -> TT Guitar In",
+  "stimulus_route": "reference interface Output 4 -> TT Guitar In",
   "stimulus_sha256": "68240f077c9b61e3eea41b82d360115929a74e4077cf8ee66c86e4e293be23ff"
 }

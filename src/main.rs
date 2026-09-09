@@ -119,10 +119,10 @@ enum Command {
     Info,
     /// Show the stock USB-audio topology and matching live JACK ports.
     AudioInfo,
-    /// Route one TT capture channel through Ninevolt and return it to both outputs.
-    RouteNinevolt {
-        /// JACK client name used by Ninevolt.
-        #[arg(long, default_value = "ninevolt")]
+    /// Route one TT capture channel through an external effects host and return it to both outputs.
+    RouteExternalProcessor {
+        /// JACK client name used by the external effects host.
+        #[arg(long, default_value = "effect-host")]
         client: String,
         /// Capture side carrying the guitar input (FL or FR).
         #[arg(long, default_value = "FL")]
@@ -3413,7 +3413,7 @@ fn main() -> Result<()> {
                 println!("jack_port={port}");
             }
         }
-        Command::RouteNinevolt { client, capture } => {
+        Command::RouteExternalProcessor { client, capture } => {
             ensure!(
                 capture == "FL" || capture == "FR",
                 "capture must be FL or FR"
@@ -3423,11 +3423,11 @@ fn main() -> Result<()> {
                 unique_matching_port(&ports, "AMPLIFi TT", &format!("capture_{capture}"))?;
             let tt_left = unique_matching_port(&ports, "AMPLIFi TT", "playback_FL")?;
             let tt_right = unique_matching_port(&ports, "AMPLIFi TT", "playback_FR")?;
-            let ninevolt_in = unique_matching_port(&ports, &client, ":in")?;
-            let ninevolt_out = unique_matching_port(&ports, &client, ":out")?;
-            jack_connect(&tt_capture, &ninevolt_in)?;
-            jack_connect(&ninevolt_out, &tt_left)?;
-            jack_connect(&ninevolt_out, &tt_right)?;
+            let processor_in = unique_matching_port(&ports, &client, ":in")?;
+            let processor_out = unique_matching_port(&ports, &client, ":out")?;
+            jack_connect(&tt_capture, &processor_in)?;
+            jack_connect(&processor_out, &tt_left)?;
+            jack_connect(&processor_out, &tt_right)?;
         }
         Command::RouteDirectMonitor {
             capture,

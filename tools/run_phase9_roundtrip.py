@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Capture OCTA stimulus, TT USB input, and one TT analog output synchronously."""
+"""Capture reference interface stimulus, TT USB input, and one TT analog output synchronously."""
 import argparse
 import hashlib
 import json
@@ -15,12 +15,12 @@ RATE = 48000
 FRAMES = RATE * 12
 CHANNEL_MAP = "FL,FR,RL,RR"
 RECORDER = "phase9_roundtrip"
-DEFAULT_PLAYBACK = "alsa_output.usb-Roland_OCTA-CAPTURE_ISRLD2D7DA9A-00.HiFi__Line3__sink"
+DEFAULT_PLAYBACK = "alsa_output.usb-Reference_Audio_Interface.HiFi__Line3__sink"
 FIXED_LINKS = (
-    ("alsa_output.usb-Roland_OCTA-CAPTURE_ISRLD2D7DA9A-00.HiFi__Line3__sink:monitor_MONO", f"{RECORDER}:input_FL"),
+    ("alsa_output.usb-Reference_Audio_Interface.HiFi__Line3__sink:monitor_MONO", f"{RECORDER}:input_FL"),
     ("alsa_input.usb-Line_6_AMPLIFi_TT_0-02.analog-stereo:capture_FL", f"{RECORDER}:input_FR"),
     ("alsa_input.usb-Line_6_AMPLIFi_TT_0-02.analog-stereo:capture_FR", f"{RECORDER}:input_RL"),
-    ("alsa_input.usb-Roland_OCTA-CAPTURE_ISRLD2D7DA9A-00.HiFi__Line16__source:capture_MONO", f"{RECORDER}:input_RR"),
+    ("alsa_input.usb-Reference_Audio_Interface.HiFi__Line16__source:capture_MONO", f"{RECORDER}:input_RR"),
 )
 
 
@@ -131,9 +131,9 @@ def main():
         "stimulus_sha256": hashlib.sha256(args.stimulus.read_bytes()).hexdigest(),
         "capture_sha256": hashlib.sha256(args.capture.read_bytes()).hexdigest(),
         "audio": audio,
-        "channel_map": {"FL": "OCTA Output 4 digital monitor",
+        "channel_map": {"FL": "reference interface Output 4 digital monitor",
                         "FR": "TT USB capture left", "RL": "TT USB capture right",
-                        "RR": f"{args.physical_output} captured by OCTA Input 8"},
+                        "RR": f"{args.physical_output} captured by reference interface Input 8"},
         "links": [{"source": source, "destination": destination}
                   for source, destination in FIXED_LINKS],
         "physical_output": args.physical_output,

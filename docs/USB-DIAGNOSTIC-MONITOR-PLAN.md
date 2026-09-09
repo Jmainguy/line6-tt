@@ -394,7 +394,7 @@ rollback proof before use.
 - Route the Hi-Z ADC to USB without amp, cab, effects, EQ, dynamics, or ambience.
 - Establish defined gain/headroom and low-latency monitoring.
 - Route to every proven independent physical output bus.
-- Integrate with JACK/PipeWire and `ninevoltnine`.
+- Integrate with JACK/PipeWire and `external-effects-host`.
 - Measure frequency response, noise, THD+N or a documented substitute,
   headroom, latency, crosstalk, channel mapping, and processed-versus-bypass
   behavior.
@@ -428,9 +428,9 @@ produced a 10.0028-second CLEAN_ACTIVE capture in slot 15. All ten properties
 and No Amp were verified, exact rollback completed with zero statuses, and the
 576,000-frame stereo/48-kHz/S32 WAV was hashed. Its uncontrolled input measured
 about -97.8 dBFS RMS on both channels; this is not a calibrated noise-floor or
-response claim. The `amplifi-tt-clean` Ninevolt profile then ran live at
-48 kHz/128 frames with `capture_FL -> ninevolt -> playback_FL+FR`, zero
-Ninevolt xruns, and clean exit. Calibrated stimulus, headroom/distortion,
+response claim. The `amplifi-tt-clean` external effects host profile then ran live at
+48 kHz/128 frames with `capture_FL -> external-effects-host -> playback_FL+FR`, zero
+external effects host xruns, and clean exit. Calibrated stimulus, headroom/distortion,
 processed differential, physical-output and round-trip latency measurements
 remain before the Phase 9 gate can close.
 
@@ -446,7 +446,7 @@ close the response, THD+N, noise-floor, headroom, latency, or physical-output
 parts of the Phase 9 gate.
 
 The calibrated runner now starts a deterministic nine-second stimulus only
-after observing CLEAN_ACTIVE and records its exact hash, OCTA target, timing,
+after observing CLEAN_ACTIVE and records its exact hash, reference interface target, timing,
 format and process outcome beside the TT capture. The one-second shorter
 sequence prevents playback startup jitter from extending beyond the measured
 ten-second firmware hold. The generated S32/48-kHz candidate is SHA-256
@@ -454,13 +454,13 @@ ten-second firmware hold. The generated S32/48-kHz candidate is SHA-256
 THD+N below -174 dB. This completes the synchronized measurement tooling, not
 the physical measurement gate.
 
-2026-09-07 calibrated-input milestone: OCTA Output 4 was first looped to OCTA
+2026-09-07 calibrated-input milestone: reference interface Output 4 was first looped to reference interface
 Input 8, then the unchanged cable was moved to TT Guitar In. The synchronized
 runner issued no TT EP0 requests during each stimulus. At unity playback the
 clean TT capture peaked at -12.48 dBFS, measured -15.60 dBFS tone RMS,
 -52.78 dB THD+N, and received 997 Hz at +8.82 ppm relative clock offset. Its
 30-Hz--18-kHz response is 0.231 dB peak-to-peak before correction and 0.124 dB
-after subtracting the measured OCTA/cable reference. Both USB capture channels
+after subtracting the measured reference interface/cable reference. Both USB capture channels
 agree. The identical restored-stock capture peaked near -2.6 dBFS and differs
 from clean response by about 50.5 dB peak-to-peak, objectively proving that the
 bounded No-Amp/all-disabled transaction removes material stock coloration.
@@ -469,7 +469,7 @@ control transfers during audio improved measured THD+N from -23.9 to the final
 -52.8 dB. Remaining Phase 9 work is defined headroom, round-trip latency and
 one-at-a-time physical-output routing/measurement.
 
-The bounded maximum stimulus (0.25 peak at unity OCTA playback) then produced
+The bounded maximum stimulus (0.25 peak at unity reference interface playback) then produced
 -4.54 dBFS peak, -7.64 dBFS tone RMS, -57.85 dB THD+N and 0.228 dB response
 span without clipping. It matches the peak previously reached by the user's
 guitar performance and establishes at least 4.54 dB of clean digital headroom
@@ -480,7 +480,7 @@ defined minimum headroom, channel mapping and processed differential are now
 measured; physical-output and round-trip gates remain.
 
 Main Out Left then passed a four-channel common-timeline test capturing the
-OCTA stimulus monitor, TT USB L/R and the analog output through OCTA Input 8.
+reference interface stimulus monitor, TT USB L/R and the analog output through reference interface Input 8.
 At 128 requested PipeWire frames it measured 24.77 ms guitar-to-USB, 32.98 ms
 guitar-to-Main-Left and an 8.21 ms output leg. A complete 64-frame run improved
 these to 22.81, 29.44 and 6.63 ms respectively, with 0.406 dB
@@ -504,9 +504,9 @@ guitar-amplifier optimization. It is classified as a separate voiced bus.
 Phase 10 must determine whether this voicing is firmware-selectable,
 compensable, or fixed analog behavior; Phase 9 does not relabel it as clean.
 
-The available headphone cable was stereo TRS-to-TRS.  OCTA Input 8 initially
+The available headphone cable was stereo TRS-to-TRS.  reference interface Input 8 initially
 revealed its own stale 50.0 dB sensitivity setting through a rejected capture;
-the hardware-confirmed `octa` CLI path reduced it to 0.0 dB and disabled its
+the hardware-confirmed `reference-interface` CLI path reduced it to 0.0 dB and disabled its
 compressor, improving idle from -19.3 to -65.94 dBFS RMS.  Left-only and
 anti-phase playback still produced no correlated tip-minus-ring measurement,
 confirming that a balanced TRS input is not a valid substitute for the required

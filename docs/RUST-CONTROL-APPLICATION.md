@@ -8,8 +8,8 @@ not product promises.
 Two Rust executables provide the same guarded operations:
 
 - `line6-tt` is the scriptable CLI.
-- `line6-tt-control` is the native `eframe`/`egui` control panel, following the
-  interaction model of the sibling Octa application. `line6-tt gui` launches it.
+- `line6-tt-control` is the native `eframe`/`egui` control panel.
+  `line6-tt gui` launches it.
 
 The GUI keeps USB operations off the render thread and separates Tone,
 Library, Audio, Firmware, and Diagnostics. It persists only UI preferences and
@@ -44,7 +44,7 @@ durable journal, candidate validation, persistent-write confirmation, exact
 committed readback, and SHA-256 agreement.
 
 Live tone, clean mode, guitar mute, Master, Amp/Main guitar-route selection,
-profiles, JACK/PipeWire, and Ninevolt remain available through their typed CLI
+profiles, JACK/PipeWire, and external effects hosts remain available through their typed CLI
 commands and corresponding GUI controls.
 
 ## Firmware

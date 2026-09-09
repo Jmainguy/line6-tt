@@ -8,9 +8,9 @@ two affected buses and therefore cannot reject this narrower USB control.
 
 `tools/run_phase10_amp_main_route_gate.py` freezes one simultaneous topology:
 
-- OCTA Output 4 -> TT Guitar In;
-- TT Amp Out -> OCTA Input 7;
-- TT quarter-inch Main Left -> OCTA Input 8.
+- reference interface Output 4 -> TT Guitar In;
+- TT Amp Out -> reference interface Input 7;
+- TT quarter-inch Main Left -> reference interface Input 8.
 
 It validates the exact v13 agent and nine-second calibrated stimulus, records
 both outputs in one clock domain, captures the physical-true baseline, applies
@@ -22,7 +22,7 @@ process failure; a failed restore deliberately prevents unsafe STOP.
 
 ## Live result
 
-The 2026-09-08 v2 acquisition passed. Both OCTA inputs were fixed at 0 dB
+The 2026-09-08 v2 acquisition passed. Both reference interface inputs were fixed at 0 dB
 sensitivity with compressor, phase and low-cut disabled. In the physical-true
 and restored-true windows Amp Out measured -81.27 and -80.72 dBFS, while Main
 Left measured -93.49 and -94.24 dBFS. During the USB `Ampout=false` interval,

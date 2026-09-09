@@ -1,8 +1,8 @@
 {
   "schema": "line6-tt-phase9-processed-vs-clean-v1",
   "stimulus_sha256": "68240f077c9b61e3eea41b82d360115929a74e4077cf8ee66c86e4e293be23ff",
-  "clean_report": "evidence/acquisitions/phase9-20260907/octa-output4-to-tt-guitar-clean-vol100-measurement.json",
-  "processed_report": "evidence/acquisitions/phase9-20260907/octa-output4-to-tt-guitar-processed-vol100-measurement.json",
+  "clean_report": "evidence/acquisitions/phase9-20260907/reference-interface-output4-to-tt-guitar-clean-vol100-measurement.json",
+  "processed_report": "evidence/acquisitions/phase9-20260907/reference-interface-output4-to-tt-guitar-processed-vol100-measurement.json",
   "channels": [
     {
       "clean_peak_dbfs": -12.48139041681009,

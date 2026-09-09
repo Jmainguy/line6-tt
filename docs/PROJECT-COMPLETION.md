@@ -6,7 +6,7 @@ The delivered 48-kHz Linux workflow includes native Rust CLI and GUI control,
 clean Hi-Z guitar capture, selective guitar mute, global listening level,
 Amp/Main guitar-route selection, all 100 onboard presets, named tone editing,
 official preset import, live audition, host persistence, JACK/PipeWire and
-Ninevolt routing, stereo playback capture, firmware inspection/recovery tools,
+external-effects routing, stereo playback capture, firmware inspection/recovery tools,
 and exact rollback practices.
 
 The research also establishes authoritative limits. The stock USB-facing link
