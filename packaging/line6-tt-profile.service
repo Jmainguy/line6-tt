@@ -1,0 +1,11 @@
+[Unit]
+Description=Apply a validated Line 6 AMPLIFi TT host profile
+Documentation=file:///usr/local/share/doc/line6-tt/PHASE10-HOST-PROFILES.md
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/libexec/line6-tt-profile-session
+RemainAfterExit=yes
+
+[Install]
+WantedBy=default.target

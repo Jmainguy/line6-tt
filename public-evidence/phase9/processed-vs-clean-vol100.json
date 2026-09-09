@@ -1,0 +1,26 @@
+{
+  "schema": "line6-tt-phase9-processed-vs-clean-v1",
+  "stimulus_sha256": "68240f077c9b61e3eea41b82d360115929a74e4077cf8ee66c86e4e293be23ff",
+  "clean_report": "evidence/acquisitions/phase9-20260907/octa-output4-to-tt-guitar-clean-vol100-measurement.json",
+  "processed_report": "evidence/acquisitions/phase9-20260907/octa-output4-to-tt-guitar-processed-vol100-measurement.json",
+  "channels": [
+    {
+      "clean_peak_dbfs": -12.48139041681009,
+      "processed_peak_dbfs": -2.531116393326494,
+      "clean_thdn_db": -52.78204536098265,
+      "processed_thdn_db": 1.1650494881161562,
+      "response_difference_min_db": -44.77259962643144,
+      "response_difference_max_db": 5.7749538384661445,
+      "response_difference_peak_to_peak_db": 50.54755346489759
+    },
+    {
+      "clean_peak_dbfs": -12.48139041681009,
+      "processed_peak_dbfs": -2.647807246033298,
+      "clean_thdn_db": -52.782041394018364,
+      "processed_thdn_db": 0.8019387598587224,
+      "response_difference_min_db": -44.721580881913766,
+      "response_difference_max_db": 5.802842895740676,
+      "response_difference_peak_to_peak_db": 50.52442377765444
+    }
+  ]
+}

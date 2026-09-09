@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=AMPLIFi TT USB Control
+Comment=Control tones, presets, USB audio, and firmware on a Line 6 AMPLIFi TT
+Exec=line6-tt-control
+Terminal=false
+Categories=AudioVideo;Audio;Settings;
+Keywords=guitar;audio;Line 6;AMPLIFi;tone;preset;

@@ -1,0 +1,32 @@
+{
+  "format": "amplifi-tt-96khz-cadence-contract-v1",
+  "live_capacity_proven": false,
+  "lpc_i2s": {
+    "clock_role": "slave",
+    "dma1": 0,
+    "dma2": 0,
+    "fixed_divider_or_dma_count_rewrite": false,
+    "frame": "2x32-bit",
+    "irq": "0x00000401",
+    "live_stock_evidence": [
+      "evidence/derived/firmware/phase6/all-dma-duplex-v2.txt",
+      "evidence/derived/firmware/phase6/all-dma-capture-v2.txt",
+      "evidence/derived/firmware/phase6/all-dma-playback-v2.txt"
+    ],
+    "service_model": "FIFO interrupt driven, not GPDMA driven"
+  },
+  "rate_hz": 96000,
+  "required_live_gate": "sustained 96-kHz simultaneous playback/capture with endpoint, ring, I2S and SHARC underrun/overflow observations followed by exact 48-kHz rollback",
+  "sharc_sport": {
+    "clock_source": "shared PCG-A",
+    "dma_request_source": "SPORT serial transfer",
+    "format_or_divider_rewrite": false,
+    "frame": "2x32-bit / 64 clocks",
+    "runtime_effect": "same transfer counts complete in half the wall time"
+  },
+  "static_rewrite_complete": true,
+  "stock_payloads": {
+    "lpc_sha256": "8fec46953baf78e1e9d451ada9d8fca01d10231134554444d48456d192216d96",
+    "sharc_sha256": "9153c1fc8ae5e3518331e415c03a6726d006f58b915bc744f33d039937a51a2b"
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "agent_sha256": "1969bb44289511fa369ad82f2b4eccf4a9f7ac9073dd8b10fb0e9af504bb4a6e",
+  "amp_restore_delta_db": 0.5523343201092104,
+  "capture_sha256": "de9f923e1ea902aa7b02efd19fcbdfaca201a1e84b63d0a2b86fa9495f93fa65",
+  "channels": {
+    "FL": "TT Amp Out -> OCTA Input 7",
+    "FR": "TT Main Left -> OCTA Input 8"
+  },
+  "events": [
+    {
+      "action": "agent_start",
+      "output": "agent_sha256=1969bb44289511fa369ad82f2b4eccf4a9f7ac9073dd8b10fb0e9af504bb4a6e active=true generation=3 heartbeat=0 last_fault=0"
+    },
+    {
+      "action": "prepare",
+      "output": "worker_prepared=true task_id=14"
+    },
+    {
+      "action": "ampout_false",
+      "output": "jack=amp-out reported_present=false warning=diagnostic_override_not_output_control generation=3 phase=4 task_id=14 command_epoch=1 completed_epoch=1 last_operation=0x194 last_result=0 first_error=0 journal_mask=0x4 applied_mask=0x0 clean_active=0",
+      "seconds": 2.5005253189592622
+    },
+    {
+      "action": "restore",
+      "output": "restored=true generation=3 phase=4 task_id=14 command_epoch=2 completed_epoch=2 last_operation=0x1c0 last_result=0 first_error=0 journal_mask=0x0 applied_mask=0x4 clean_active=0",
+      "seconds": 5.615756778977811
+    }
+  ],
+  "levels": {
+    "physical_true": {
+      "amp_out_dbfs": -81.27001821105772,
+      "main_left_dbfs": -93.49420523719188
+    },
+    "restored_true": {
+      "amp_out_dbfs": -80.7176838909485,
+      "main_left_dbfs": -94.24307371574449
+    },
+    "usb_false": {
+      "amp_out_dbfs": -92.2794626937524,
+      "main_left_dbfs": -54.35187344492526
+    }
+  },
+  "main_false_minus_true_db": 39.14233179226662,
+  "player_stdout": "",
+  "rate": 48000,
+  "recorder_stdout": "",
+  "schema": "line6-tt-phase10-amp-main-route-v1",
+  "stimulus_route": "OCTA Output 4 -> TT Guitar In",
+  "stimulus_sha256": "68240f077c9b61e3eea41b82d360115929a74e4077cf8ee66c86e4e293be23ff"
+}

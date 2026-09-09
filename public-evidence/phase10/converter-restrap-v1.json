@@ -1,0 +1,94 @@
+{
+  "dynamic_switch_requirements": [
+    "two boot-safe 3.3-V control outputs with defined-low reset state",
+    "series/current limiting and no contention with the removed ground straps",
+    "CODEC_RESET asserted while rate controls and clocks change",
+    "matching LPC and SHARC rate state committed atomically",
+    "hardware plus exact stock firmware rollback"
+  ],
+  "electrical": {
+    "logic_voltage_v": 3.3,
+    "prohibition": "never drive a rate input high until isolated from its ground strap",
+    "rate_inputs_are_direct_ground_straps": true,
+    "shared_reset": {
+      "net": "CODEC_RESET",
+      "owner": "ADSP-21489 DPI13"
+    },
+    "stock_mode": "standalone I2S slave, single speed"
+  },
+  "firmware_flash_authorized": false,
+  "fixed_96_minimum": {
+    "pins_left_grounded": [
+      "U8_M0",
+      "U9_M2"
+    ],
+    "pins_to_isolate_and_pull_high": [
+      "U8_M1",
+      "U9_M3"
+    ],
+    "stock_firmware_compatible_after_mod": false
+  },
+  "format": "amplifi-tt-converter-restrap-v1",
+  "hardware_change_authorized": false,
+  "paired_control_lines": {
+    "double_speed": [
+      "U8_M1",
+      "U9_M3"
+    ],
+    "quad_speed": [
+      "U8_M0",
+      "U9_M2"
+    ],
+    "truth_table": {
+      "00": 48000,
+      "01": "invalid/not used",
+      "10": 96000,
+      "11": 192000
+    }
+  },
+  "pins": {
+    "U8_M0": {
+      "part": "CS4272-CZZ",
+      "pin": 11
+    },
+    "U8_M1": {
+      "part": "CS4272-CZZ",
+      "pin": 12
+    },
+    "U9_M2": {
+      "part": "CS4392-KZZ",
+      "pin": 8
+    },
+    "U9_M3": {
+      "part": "CS4392-KZZ",
+      "pin": 7
+    }
+  },
+  "source": {
+    "document": "Line 6 P31-1 ToneMatch Desktop MAIN Rev A",
+    "part_number": "35-00-0570",
+    "sha256": "80e4927e188a0ac4f02949aad9c33acd8926a328e44e71fa090ad37775a8e58e",
+    "sheet": 6,
+    "sheet_name": "CODECS"
+  },
+  "states": {
+    "192000": {
+      "U8_M0": 1,
+      "U8_M1": 1,
+      "U9_M2": 1,
+      "U9_M3": 1
+    },
+    "48000": {
+      "U8_M0": 0,
+      "U8_M1": 0,
+      "U9_M2": 0,
+      "U9_M3": 0
+    },
+    "96000": {
+      "U8_M0": 0,
+      "U8_M1": 1,
+      "U9_M2": 0,
+      "U9_M3": 1
+    }
+  }
+}

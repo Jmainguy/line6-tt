@@ -1,0 +1,10 @@
+tmp/
+__pycache__/
+*.pyc
+*.ghidra/
+*.gpr
+target/
+evidence/
+.pytest_cache/
+**/__pycache__/
+tools/wine_shim/*.sys

@@ -1,0 +1,43 @@
+[Version]
+Signature="$Windows NT$"
+Class=MEDIA
+ClassGuid={4d36e96c-e325-11ce-bfc1-08002be10318}
+Provider=%Provider%
+DriverVer=08/29/2026,0.1.0.0
+
+[DestinationDirs]
+DefaultDestDir=12
+
+[Manufacturer]
+%Provider%=Models,NTamd64
+
+[Models.NTamd64]
+%DeviceDesc%=Install,USB\VID_0E41&PID_5064
+
+[Install.NT]
+CopyFiles=DriverCopy
+
+[DriverCopy]
+line6tt_wine_shim.sys
+
+[SourceDisksNames]
+1=%DiskName%
+
+[SourceDisksFiles]
+line6tt_wine_shim.sys=1
+
+[Install.NT.Services]
+AddService=line6tt_wine_shim,0x00000002,Service
+
+[Service]
+DisplayName=%ServiceDesc%
+ServiceType=1
+StartType=3
+ErrorControl=1
+ServiceBinary=%12%\line6tt_wine_shim.sys
+
+[Strings]
+Provider="Line6 TT Linux Project"
+DeviceDesc="Line 6 AMPLIFi TT"
+ServiceDesc="AMPLIFi TT Wine USB shim"
+DiskName="AMPLIFi TT Wine shim files"

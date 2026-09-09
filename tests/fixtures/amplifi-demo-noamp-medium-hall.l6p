@@ -1,0 +1,126 @@
+{
+  "version" : 5,
+  "data" : {
+    "meta" : {
+      "rating" : 5,
+      "comments" : "",
+      "guitarist" : "",
+      "style" : "",
+      "instrument" : "",
+      "author" : "line6jamtones",
+      "pickuptype" : "",
+      "appversion" : 1,
+      "substyle" : "",
+      "application" : "AMPLIFi",
+      "pickupconfig" : "",
+      "band" : "",
+      "song" : "",
+      "modifieddate" : "1466060400",
+      "ptyp" : "",
+      "name" : "Clean: No Amp",
+      "tnid" : 2143764
+    },
+    "device" : 2097159,
+    "tone" : {
+      "volume" : {
+        "@model" : "VolumePedal",
+        "@enabled" : 1,
+        "@post" : 1,
+        "MaxVol" : 1,
+        "MinVol" : 0
+      },
+      "cab" : {
+        "Level" : 0,
+        "@model" : "@NoCabinet"
+      },
+      "fx2" : {
+        "@model" : "L6DigitalDelay",
+        "@temposync" : 1,
+        "@post" : 1,
+        "Bass" : 0.5,
+        "Time" : 0.184343,
+        "Treble" : 0.5,
+        "SyncSelect" : 9,
+        "@mixtype" : 0,
+        "@mix" : 0.242857,
+        "@enabled" : 0,
+        "Feedback" : 0.39
+      },
+      "eq" : {
+        "@model" : "ParaGraphic4_band",
+        "gain.1" : 0.503937,
+        "gain.2" : 0.503937,
+        "Hi" : 0.223214,
+        "Gain" : 0.503937,
+        "LMid" : 0.0453,
+        "Low" : 0.171429,
+        "HMid" : 0.344643,
+        "gain" : 0.503937,
+        "@enabled" : 0
+      },
+      "gate" : {
+        "Decay" : 0.449791,
+        "@model" : "Gate",
+        "@enabled" : 0,
+        "Thresh" : -27.644
+      },
+      "fx3" : {
+        "@model" : "L6SineChorus",
+        "@temposync" : 0,
+        "@post" : 1,
+        "Bass" : 0.5,
+        "Depth" : 0.71,
+        "Freq" : 0.298694,
+        "Treble" : 0.79,
+        "SyncSelect" : 6,
+        "@mixtype" : 1,
+        "@mix" : 0.398871,
+        "@enabled" : 0
+      },
+      "global" : {
+        "@tweakmax" : 1,
+        "@tweakparam" : "@mix",
+        "@tweakgroup" : "fx2",
+        "@pedal2assign" : 0,
+        "@tweakmin" : 0,
+        "@tempo" : 103.806
+      },
+      "compressor" : {
+        "@model" : "SharcPodFixedComp",
+        "@enabled" : 1,
+        "Thresh\/G" : 0.8522388,
+        "Gain" : 0
+      },
+      "wah" : {
+        "Pedal" : 0.4,
+        "@model" : "Weeper",
+        "@enabled" : 0
+      },
+      "fx1" : {
+        "@model" : "ClassicDistortion",
+        "@post" : 0,
+        "Gain" : 0.43,
+        "Drive" : 0.68,
+        "@mixtype" : 0,
+        "@mix" : 1,
+        "@enabled" : 0,
+        "Tone" : 0.5
+      },
+      "amp" : {
+        "@volume" : 0.7850747,
+        "@model" : "Bypass"
+      },
+      "reverb" : {
+        "@model" : "MediumHall",
+        "PreDelay" : 0.5,
+        "@post" : 1,
+        "Decay" : 0.5,
+        "Tone" : 0.5,
+        "@mix" : 0.2208955,
+        "@enabled" : 1
+      }
+    },
+    "device_version" : 38338816
+  },
+  "schema" : "L6Preset"
+}

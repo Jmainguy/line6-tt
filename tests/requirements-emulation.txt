@@ -1,0 +1,2 @@
+# Optional offline ARM execution checks; install alongside pytest.
+unicorn==2.1.4

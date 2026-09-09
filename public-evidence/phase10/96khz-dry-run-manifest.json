@@ -1,0 +1,122 @@
+{
+  "flashable": false,
+  "format": "amplifi-tt-96khz-dry-run-v1",
+  "lpc": {
+    "candidate_sha256": "13092fcc12c87a6742777e654744965d700eb0e37831948424c92035a1e6478f",
+    "edits": [
+      {
+        "length": 2,
+        "offset": 11652,
+        "role": "capture packet high choice 56 -> 104"
+      },
+      {
+        "length": 2,
+        "offset": 11654,
+        "role": "capture packet nominal choice 48 -> 96"
+      },
+      {
+        "length": 2,
+        "offset": 11658,
+        "role": "capture packet nominal default 48 -> 96"
+      },
+      {
+        "length": 2,
+        "offset": 11662,
+        "role": "capture packet low choice 40 -> 88"
+      },
+      {
+        "length": 2,
+        "offset": 11982,
+        "role": "shared four-descriptor buffer stride 56 -> 104"
+      },
+      {
+        "length": 2,
+        "offset": 12018,
+        "role": "playback endpoint transfer ceiling 56 -> 104"
+      },
+      {
+        "length": 2,
+        "offset": 12084,
+        "role": "capture endpoint transfer ceiling 56 -> 104"
+      },
+      {
+        "length": 2,
+        "offset": 12868,
+        "role": "capture producer nominal length 48 -> 96"
+      },
+      {
+        "length": 4,
+        "offset": 13282,
+        "role": "construct 0x7700 in saved-unused r7 while preserving r2=1"
+      },
+      {
+        "length": 4,
+        "offset": 13286,
+        "role": "USB rate minimum high halfword 0 -> 1 from r2"
+      },
+      {
+        "length": 4,
+        "offset": 13290,
+        "role": "USB rate maximum high halfword 0 -> 1 from r2"
+      },
+      {
+        "length": 4,
+        "offset": 13302,
+        "role": "USB rate minimum low halfword from r7=0x7700"
+      },
+      {
+        "length": 4,
+        "offset": 13306,
+        "role": "USB rate maximum low halfword from r7=0x7700"
+      },
+      {
+        "length": 2,
+        "offset": 13750,
+        "role": "constructor maximum length 56 -> 104; following subtract-eight yields 96"
+      },
+      {
+        "length": 4,
+        "offset": 13868,
+        "role": "capture four-buffer pool 0x20000ad8 -> 0x2000d480"
+      },
+      {
+        "length": 4,
+        "offset": 13872,
+        "role": "playback four-buffer pool 0x20000e58 -> 0x2000d880"
+      }
+    ],
+    "stock_sha256": "8fec46953baf78e1e9d451ada9d8fca01d10231134554444d48456d192216d96"
+  },
+  "reason": "stock converters are hard-strapped for single speed; the required 96-kHz board restrap and atomic transition are not implemented",
+  "rollback": "restore the exact stock payloads named by stock_sha256",
+  "sharc": {
+    "candidate_sha256": "e40cd9d5cede826f87735c55c6337d8493bfcaff149070af3e7ac26dbad22236",
+    "edits": [
+      {
+        "length": 6,
+        "logical_index": 1464,
+        "pm_address": 577308,
+        "role": "PCG CTLA1"
+      },
+      {
+        "length": 6,
+        "logical_index": 1466,
+        "pm_address": 577310,
+        "role": "PCG PW1"
+      },
+      {
+        "length": 6,
+        "logical_index": 1468,
+        "pm_address": 577312,
+        "role": "PCG CTLA0"
+      },
+      {
+        "length": 6,
+        "logical_index": 1263,
+        "pm_address": 587032,
+        "role": "reported rate"
+      }
+    ],
+    "stock_sha256": "9153c1fc8ae5e3518331e415c03a6726d006f58b915bc744f33d039937a51a2b"
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "schema": "line6-tt.phase10.usb-gap-live-read.v1",
+  "device": {
+    "usb_id": "0e41:5064",
+    "bus": 1,
+    "address": 13,
+    "firmware": "2.61"
+  },
+  "reader_agent": {
+    "sha256": "ca5aaae80ad38e0d3a90d0f107dfe4b90a5a313027bb570bae7ebd6cff7c0f45",
+    "size_bytes": 228,
+    "capabilities_hex": "55475231400e02000000000000000000",
+    "volatile_only": true,
+    "mutating_commands_sent": []
+  },
+  "load_state": {
+    "before": { "loader_state": 0, "generation": 0, "fault": 0 },
+    "active": { "loader_state": 3, "generation": 1, "heartbeat": 1, "fault": 0 },
+    "after_stop": { "loader_state": 0, "generation": 2, "heartbeat": 0, "fault": 0 }
+  },
+  "concurrent_audio": {
+    "playback": "S32_LE stereo 48000 Hz to hw:4,0 for 12 seconds",
+    "capture": "S32_LE stereo 48000 Hz from hw:4,0 for 12 seconds",
+    "completed_as_expected": true
+  },
+  "ranges": [
+    {
+      "start": "0x2000d480",
+      "end_exclusive": "0x2000d800",
+      "length": 896,
+      "round_sha256": [
+        "a47673ef06b84e06ad1fdb2aca8f9c2a25cc79249dde6faf4967cf5f8954fb2e",
+        "a47673ef06b84e06ad1fdb2aca8f9c2a25cc79249dde6faf4967cf5f8954fb2e",
+        "a47673ef06b84e06ad1fdb2aca8f9c2a25cc79249dde6faf4967cf5f8954fb2e"
+      ]
+    },
+    {
+      "start": "0x2000d880",
+      "end_exclusive": "0x2000dc00",
+      "length": 896,
+      "round_sha256": [
+        "04249ea71c658d7ea17feb25bb2932bd373d64e02287d5dbd6d1e946bb76b9d3",
+        "04249ea71c658d7ea17feb25bb2932bd373d64e02287d5dbd6d1e946bb76b9d3",
+        "04249ea71c658d7ea17feb25bb2932bd373d64e02287d5dbd6d1e946bb76b9d3"
+      ]
+    }
+  ],
+  "result": {
+    "stable_during_simultaneous_playback_capture": true,
+    "runtime_inactivity_supported": true,
+    "write_authorized": false,
+    "next_gate": "Durably journal the exact 96-kHz candidate subranges, perform one volatile sentinel/readback, and restore and verify every original byte."
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "conclusion": "stock 2.61 recovery inventory accepted without image data",
+  "forbidden_operations_sent": [],
+  "images": [
+    {
+      "device_id": 4,
+      "image_id": 0,
+      "status": 1,
+      "type": 2,
+      "version": 39911424
+    },
+    {
+      "device_id": 4,
+      "image_id": 1,
+      "status": 1,
+      "type": 3,
+      "version": 39911424
+    },
+    {
+      "device_id": 4,
+      "image_id": 2,
+      "status": 1,
+      "type": 2,
+      "version": 39911424
+    },
+    {
+      "device_id": 4,
+      "image_id": 3,
+      "status": 1,
+      "type": 2,
+      "version": 39911424
+    },
+    {
+      "device_id": 4,
+      "image_id": 4,
+      "status": 1,
+      "type": 6,
+      "version": 39911424
+    },
+    {
+      "device_id": 4,
+      "image_id": 5,
+      "status": 1,
+      "type": 6,
+      "version": 39911424
+    }
+  ],
+  "inventory_raw": "stage=recovery-protocol-accepted raw=01040404\nstage=inventory image=0 status=1 version=0x02610000 type=2 target=4 raw=[00000001, 02610000, 00000002, 00000004, 00000000, 00000000, 00000000]\nstage=inventory image=1 status=1 version=0x02610000 type=3 target=4 raw=[00000001, 02610000, 00000003, 00000004, 00000000, 00000000, 00000000]\nstage=inventory image=2 status=1 version=0x02610000 type=2 target=4 raw=[00000001, 02610000, 00000002, 00000004, 00000000, 00000000, 00000000]\nstage=inventory image=3 status=1 version=0x02610000 type=2 target=4 raw=[00000001, 02610000, 00000002, 00000004, 00000000, 00000000, 00000000]\nstage=inventory image=4 status=1 version=0x02610000 type=6 target=4 raw=[00000001, 02610000, 00000006, 00000004, 00000000, 00000000, 00000000]\nstage=inventory image=5 status=1 version=0x02610000 type=6 target=4 raw=[00000001, 02610000, 00000006, 00000004, 00000000, 00000000, 00000000]\nimage_id=0 status=1 version=0x02610000 type=2 device_id=4 flag0=0 flag1=0 metadata_count=0\nimage_id=1 status=1 version=0x02610000 type=3 device_id=4 flag0=0 flag1=0 metadata_count=0\nimage_id=2 status=1 version=0x02610000 type=2 device_id=4 flag0=0 flag1=0 metadata_count=0\nimage_id=3 status=1 version=0x02610000 type=2 device_id=4 flag0=0 flag1=0 metadata_count=0\nimage_id=4 status=1 version=0x02610000 type=6 device_id=4 flag0=0 flag1=0 metadata_count=0\nimage_id=5 status=1 version=0x02610000 type=6 device_id=4 flag0=0 flag1=0 metadata_count=0\nstage=session-end-send raw=aa00000a0100000000000000\nstage=session-ended optional=None",
+  "protocol": "protocol=1 small_word=4 large_word=4 max_container_word=4 raw=01040404",
+  "schema": "line6-tt-final-recovery-inventory-v1",
+  "teardown": "update-inventory completed command-10 via with_update_session",
+  "writes": false
+}

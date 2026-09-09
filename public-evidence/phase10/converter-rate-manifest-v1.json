@@ -1,0 +1,107 @@
+{
+  "board_wiring": {
+    "CODEC_RESET_owner": "ADSP-21489 DPI13",
+    "CS4272": {
+      "I2S_LJ": "0",
+      "M1_M0": "00",
+      "mode_pins": "hard-strapped to DGND",
+      "rate": "4-50 kHz"
+    },
+    "CS4392": {
+      "M3_M2_M1_M0": "0000",
+      "mode_pins": "hard-strapped to AGND",
+      "rate": "single-speed"
+    },
+    "converter_mode": "standalone I2S slave",
+    "firmware_only_dynamic_rate_switch": false,
+    "schematic_sha256": "80e4927e188a0ac4f02949aad9c33acd8926a328e44e71fa090ad37775a8e58e",
+    "source": "official Line 6 P31-1 Main Rev A schematic, sheet 6 CODECS"
+  },
+  "clock_hz": 24576000,
+  "control_port_entry": {
+    "CS4272": {
+      "power_down_enable": "03",
+      "register": "07"
+    },
+    "CS4392": {
+      "power_down_enable": "30",
+      "register": "05"
+    },
+    "spi_chip_address": "20"
+  },
+  "datasheets": {
+    "CS4272": {
+      "sha256": "327f2c90d446aece634ab2c5d6436ca00e75bfc64c27b85dbadf43564cbbbada"
+    },
+    "CS4392": {
+      "sha256": "9aae39d1ce1464540381429b00e0917c56e9b6ea370f44f86280e0a24dff736a"
+    }
+  },
+  "excluded": [
+    32000,
+    44100,
+    64000,
+    88200,
+    176400
+  ],
+  "format": "amplifi-tt-converter-rate-manifest-v1",
+  "mutation_authorized": false,
+  "priority": [
+    96000,
+    192000
+  ],
+  "rates": {
+    "192000": {
+      "CS4272": {
+        "control_reg01_mask_c0": "c0",
+        "standalone_M1_M0": "11"
+      },
+      "CS4392": {
+        "control_reg01_mask_03": "02",
+        "standalone_M3_M2": "11"
+      },
+      "mclk_ratio": 128,
+      "speed": "quad"
+    },
+    "48000": {
+      "CS4272": {
+        "control_reg01_mask_c0": "00",
+        "standalone_M1_M0": [
+          "00",
+          "01"
+        ]
+      },
+      "CS4392": {
+        "control_reg01_mask_03": "00",
+        "standalone_M3_M2": "00"
+      },
+      "mclk_ratio": 512,
+      "speed": "single"
+    },
+    "96000": {
+      "CS4272": {
+        "control_reg01_mask_c0": "80",
+        "standalone_M1_M0": "10"
+      },
+      "CS4392": {
+        "control_reg01_mask_03": "01",
+        "standalone_M3_M2": "10"
+      },
+      "mclk_ratio": 256,
+      "speed": "double"
+    }
+  },
+  "scope": [
+    48000,
+    96000,
+    192000
+  ],
+  "static_bus_result": {
+    "SPI_A_role": "SHARC-to-LPC outbound transport DMA/service half",
+    "SPI_B_role": "LPC-to-SHARC inbound transport DMA/parser half",
+    "TWI_direct_references": 0,
+    "literal_converter_transactions_found": false
+  },
+  "stock_sharc_image_sha256": "9153c1fc8ae5e3518331e415c03a6726d006f58b915bc744f33d039937a51a2b",
+  "unresolved_gate": "choose and validate a reversible board restrap or GPIO-controlled mode-pin modification before any 96-kHz firmware is flashed"
+}

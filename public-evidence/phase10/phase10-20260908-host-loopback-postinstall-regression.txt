@@ -1,0 +1,28 @@
+timestamp=2026-09-08T13:30:48-04:00
+binary_sha256=12ebe9b217c61d9359fdb0e54d82f7fdacab383b333d00e41f1aabc9f4e74a2f
+usb_identity=0e41:5064
+usb_bus=1
+usb_address=38
+firmware_version=2.61
+firmware_raw=0x02610000
+usb_audio=stereo-duplex
+sample_format=S32_LE
+valid_bits=24
+sample_rate=48000
+playback_channels=2
+capture_channels=2
+independent_physical_output_buses=false
+alsa_playback=present
+alsa_capture=present
+jack_capture_FL=present
+jack_capture_FR=present
+jack_playback_FL=present
+jack_playback_FR=present
+jack_monitor_FL=present
+jack_monitor_FR=present
+managed_loopback_process_record=absent
+managed_loopback_source=absent
+
+Commands were read-only: line6-tt info/version/audio-info, loopback status,
+aplay -l, arecord -l, and jack_lsp. No firmware command, restart, route change,
+or audio mutation was issued.

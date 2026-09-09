@@ -1,0 +1,22 @@
+{
+  "schema": "line6-tt-phase9-output-acceptance-v1",
+  "physical_output": "TT Amp Out",
+  "measurement_sha256": "dd2686fa2d01497132df64d48b59f8a81e1ff22eacb69daf953a4178c1a80515",
+  "session_sha256": "78c2fce3a759c3a9a8b64973f96ead7c14e3e8e2dbfa712e52d87d7b6a59fdeb",
+  "full_range_required": false,
+  "checks": {
+    "capture_geometry": true,
+    "playback_and_capture_exit": true,
+    "rollback": true,
+    "signal_present": true,
+    "not_clipped": true,
+    "latency_at_most_40_ms": true
+  },
+  "accepted": true,
+  "thresholds": {
+    "minimum_tone_rms_dbfs": -80,
+    "maximum_peak_dbfs": -1,
+    "maximum_latency_ms": 40,
+    "maximum_response_peak_to_peak_db": null
+  }
+}

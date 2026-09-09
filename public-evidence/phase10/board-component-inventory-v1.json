@@ -1,0 +1,62 @@
+{
+  "components": {
+    "U3": "ADSP-21489",
+    "U5": "TXC oscillator marked 24.576 MHz",
+    "U8": "CS4272-CZZ stereo ADC/DAC",
+    "U9": "CS4392-KZZ stereo DAC"
+  },
+  "format": "amplifi-tt-board-component-inventory-v1",
+  "implementation_order": [
+    96000,
+    192000
+  ],
+  "master_clock_hz": 24576000,
+  "not_proved": [
+    "U5-to-DAI_P14 electrical continuity",
+    "U8/U9 control-bus endpoint and chip selects",
+    "working alternate-rate firmware"
+  ],
+  "sources": {
+    "adsp21489_photo": {
+      "path": "evidence/source/board-photos-20260909/codex-clipboard-d9116b9a-3512-4b9e-b3db-13df9de8e8c3.jpg",
+      "sha256": "a9ca1a58be9cfff84d415fcaad5b4cbde43828985495ab7690372f9fb95fb834"
+    },
+    "cs4272_datasheet": {
+      "path": "evidence/source/datasheets/CS4272_F1.pdf",
+      "sha256": "327f2c90d446aece634ab2c5d6436ca00e75bfc64c27b85dbadf43564cbbbada"
+    },
+    "cs4272_photo": {
+      "path": "evidence/source/board-photos-20260909/codex-clipboard-302caeb6-1277-4e6e-a93d-767c304ac06f.jpg",
+      "sha256": "5812b96e8199dee3f587ac9c5168b39f9c0396dd4a4dd01029d8fe89b340ad95"
+    },
+    "cs4392_datasheet": {
+      "path": "evidence/source/datasheets/CS4392_F1.pdf",
+      "sha256": "9aae39d1ce1464540381429b00e0917c56e9b6ea370f44f86280e0a24dff736a"
+    },
+    "cs4392_photo": {
+      "path": "evidence/source/board-photos-20260909/codex-clipboard-36c069be-e173-444c-afba-56877a702b94.jpg",
+      "sha256": "7441ae877e4e94165ea4104ac05f959272b644584b406832dd5963683664b70d"
+    },
+    "oscillator_photo": {
+      "path": "evidence/source/board-photos-20260909/codex-clipboard-cffce9b4-1d70-4daf-bdeb-0ff55d5aa8de.jpg",
+      "sha256": "f0dd0614a93a20c1ab850f8b87cfbb3c3960e3114dd236bcbdba01adefe6cccd"
+    }
+  },
+  "supported_target_ratios": [
+    {
+      "converter_mode": "single",
+      "mclk_lrck_ratio": 512,
+      "sample_rate_hz": 48000
+    },
+    {
+      "converter_mode": "double",
+      "mclk_lrck_ratio": 256,
+      "sample_rate_hz": 96000
+    },
+    {
+      "converter_mode": "quad",
+      "mclk_lrck_ratio": 128,
+      "sample_rate_hz": 192000
+    }
+  ]
+}
