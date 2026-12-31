@@ -7,11 +7,27 @@ from pathlib import Path
 from firmware_catalog_symbols import extract
 
 STORE_OFFSET = 0x09000200
+SECTOR_SIZE = 512
+STORE_CAPACITY_SECTORS = 0x2000
 OBJECT_OFFSET = 0x09000600
 OBJECT_SIZE = 0x1ffc00
+VALID_DISPLACEMENTS = (2, 0x1000)
 
 
-def analyze(data, image5):
+def resolve_object_offset(directory_entry: bytes) -> int:
+    if len(directory_entry) != 8:
+        raise ValueError('unexpected object-0 directory entry length')
+    displacement, length = struct.unpack('<II', directory_entry)
+    if length != OBJECT_SIZE or displacement not in VALID_DISPLACEMENTS:
+        raise ValueError(
+            f'unexpected object-0 directory entry: displacement=0x{displacement:x} length=0x{length:x}'
+        )
+    if displacement * SECTOR_SIZE + length > STORE_CAPACITY_SECTORS * SECTOR_SIZE:
+        raise ValueError('object-0 directory entry exceeds store capacity')
+    return STORE_OFFSET + displacement * SECTOR_SIZE
+
+
+def analyze(data, image5, *, object_offset: int = OBJECT_OFFSET):
     raw_catalog, catalog = extract(image5)
     if len(data) != OBJECT_SIZE:
         raise ValueError('unexpected symbol object size')
@@ -36,7 +52,7 @@ def analyze(data, image5):
         if stored >= stored_count or mapping[stored] != runtime:
             raise ValueError('reverse mapping does not round-trip')
     return dict(object_sha256=hashlib.sha256(data).hexdigest(),
-                object_offset=OBJECT_OFFSET, object_bytes=len(data),
+                object_offset=object_offset, object_bytes=len(data),
                 version=version, stored_count=stored_count,
                 runtime_count=runtime_count, entries=entries,
                 firmware_catalog_sha256=hashlib.sha256(raw_catalog).hexdigest(),
@@ -50,11 +66,10 @@ def read_saved_map(path, image5):
     with path.open('rb') as source:
         source.seek(STORE_OFFSET + 12)
         directory = source.read(8)
-        if directory != struct.pack('<II', 2, OBJECT_SIZE):
-            raise ValueError('unexpected object-0 directory entry')
-        source.seek(OBJECT_OFFSET)
+        object_offset = resolve_object_offset(directory)
+        source.seek(object_offset)
         data = source.read(OBJECT_SIZE)
-    return analyze(data, image5)
+    return analyze(data, image5, object_offset=object_offset)
 
 
 if __name__ == '__main__':
